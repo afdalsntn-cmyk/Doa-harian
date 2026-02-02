@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hafalan Doa - Doa Harian</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+</head>
+<body>
+    <!-- APP BAR -->
+    <div class="app-bar">
+        <button class="btn-icon" onclick="handleToggleDrawer()">
+            <span class="material-icons">menu</span>
+        </button>
+        <h1>Hafalan Doa</h1>
+        <button class="btn-icon" onclick="handleLogout()">
+            <span class="material-icons">logout</span>
+        </button>
+    </div>
+
+    <!-- NAVIGATION DRAWER -->
+    <div class="nav-drawer" id="nav-drawer">
+        <div class="drawer-header">
+            <h2>Halo, <span id="user-name">Pengguna</span>!</h2>
+        </div>
+        <div class="drawer-menu">
+            <a href="index.html" class="drawer-item">
+                <span class="material-icons">home</span>
+                <span>Beranda</span>
+            </a>
+            <a href="doa-harian.html" class="drawer-item">
+                <span class="material-icons">book</span>
+                <span>Daftar Doa</span>
+            </a>
+            <a href="hafalan.html" class="drawer-item">
+                <span class="material-icons">check_circle</span>
+                <span>Hafalan Doa</span>
+            </a>
+            <a href="favorit.html" class="drawer-item">
+                <span class="material-icons">favorite</span>
+                <span>Doa Favorit</span>
+            </a>
+            <a href="tentang.html" class="drawer-item">
+                <span class="material-icons">info</span>
+                <span>Tentang Aplikasi</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- CONTENT UTAMA -->
+    <div class="content">
+        <div class="card">
+            <h3 class="section-title">Daftar Hafalan Doa</h3>
+            <div class="card-grid">
+                <div class="hafalan-item-card card">
+                    <div class="hafalan-row">
+                        <input type="checkbox" id="hafal-1" onchange="handleToggleHafalan(1)">
+                        <h4>1
+                        <h4>1. Doa Sebelum Makan</h4>
+                    </div>
+                    <p class="hafalan-note">Kategori: Makan & Minum</p>
+                </div>
+
+                <div class="hafalan-item-card card">
+                    <div class="hafalan-row">
+                        <input type="checkbox" id="hafal-2" onchange="handleToggleHafalan(2)">
+                        <h4>2. Doa Setelah Makan</h4>
+                    </div>
+                    <p class="hafalan-note">Kategori: Makan & Minum</p>
+                </div>
+
+                <div class="hafalan-item-card card">
+                    <div class="hafalan-row">
+                        <input type="checkbox" id="hafal-3" onchange="handleToggleHafalan(3)">
+                        <h4>3. Doa Sebelum Tidur</h4>
+                    </div>
+                    <p class="hafalan-note">Kategori: Tidur & Bangun</p>
+                </div>
+
+                <div class="hafalan-item-card card">
+                    <div class="hafalan-row">
+                        <input type="checkbox" id="hafal-4" onchange="handleToggleHafalan(4)">
+                        <h4>4. Doa Setelah Bangun Tidur</h4>
+                    </div>
+                    <p class="hafalan-note">Kategori: Tidur & Bangun</p>
+                </div>
+
+                <div class="hafalan-item-card card">
+                    <div class="hafalan-row">
+                        <input type="checkbox" id="hafal-5" onchange="handleToggleHafalan(5)">
+                        <h4>5. Doa Sebelum Mandi</h4>
+                    </div>
+                    <p class="hafalan-note">Kategori: Kebersihan</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HUBUNGKAN DENGAN auth.js -->
+    <script src="auth.js"></script>
+    <script>
+        // Set status hafalan saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            const allStatus = HafalanModule.getAllStatus();
+            allStatus.forEach(doa => {
+                const checkbox = document.getElementById(`hafal-${doa.id}`);
+                if (checkbox) checkbox.checked = doa.isHafal;
+            });
+        });
+    </script>
+</body>
+</html>
+
+    
+                            

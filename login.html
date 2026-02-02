@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Doa Harian</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <style>
+        /* Style tambahan khusus halaman login */
+        body {
+            background-color: #e3f2fd;
+        }
+        .auth-card {
+            margin-top: 20px;
+            border-top: 5px solid #0277bd;
+        }
+        .login-logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px auto;
+            display: block;
+            border-radius: 50%;
+            background-color: #f0f8ff;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Container Utama -->
+    <div class="auth-container">
+        <div class="card auth-card">
+            <!-- Logo Aplikasi -->
+            <img src="https://via.placeholder.com/100x100?text=Doa+Harian" alt="Logo Doa Harian" class="login-logo">
+            
+            <!-- Judul Halaman -->
+            <h2>MASUK KE AKUN</h2>
+            
+            <!-- Form Login -->
+            <form onsubmit="event.preventDefault(); handleLogin();">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="masukkan email Anda" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="masukkan password Anda" required>
+                </div>
+
+                <button type="submit" class="btn-auth">
+                    <span class="material-icons" style="vertical-align: middle; margin-right: 8px;">login</span>
+                    Masuk
+                </button>
+            </form>
+
+            <!-- Link Ke Halaman Registrasi -->
+            <div class="auth-link">
+                <p>Belum punya akun? <a href="register.html">Daftar sekarang</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hubungkan dengan File auth.js -->
+    <script src="auth.js"></script>
+</body>
+</html>

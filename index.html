@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda - Doa Harian</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+</head>
+<body>
+    <!-- APP BAR -->
+    <div class="app-bar">
+        <button class="btn-icon" onclick="handleToggleDrawer()">
+            <span class="material-icons">menu</span>
+        </button>
+        <h1>Doa Harian</h1>
+        <button class="btn-icon" onclick="handleLogout()">
+            <span class="material-icons">logout</span>
+        </button>
+    </div>
+
+    <!-- NAVIGATION DRAWER -->
+    <div class="nav-drawer" id="nav-drawer">
+        <div class="drawer-header">
+            <h2>Halo, <span id="user-name">Pengguna</span>!</h2>
+        </div>
+        <div class="drawer-menu">
+            <a href="index.html" class="drawer-item">
+                <span class="material-icons">home</span>
+                <span>Beranda</span>
+            </a>
+            <a href="doa-harian.html" class="drawer-item">
+                <span class="material-icons">book</span>
+                <span>Daftar Doa</span>
+            </a>
+            <a href="hafalan.html" class="drawer-item">
+                <span class="material-icons">check_circle</span>
+                <span>Hafalan Doa</span>
+            </a>
+            <a href="favorit.html" class="drawer-item">
+                <span class="material-icons">favorite</span>
+                <span>Doa Favorit</span>
+            </a>
+            <a href="tentang.html" class="drawer-item">
+                <span class="material-icons">info</span>
+                <span>Tentang Aplikasi</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- CONTENT UTAMA -->
+    <div class="content">
+        <!-- CARD SELAMAT DATANG -->
+        <div class="card welcome-card">
+            <h2>Selamat Datang!</h2>
+            <p>Semoga hari ini penuh berkah dan keberkahan.</p>
+        </div>
+
+        <!-- CARD PROGRESS HAFALAN -->
+        <div class="card progress-card">
+            <h3>Progress Hafalan Doa</h3>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="hafalan-progress"></div>
+            </div>
+            <p class="progress-text" id="hafalan-progress-text">0 dari 50 doa dihafal (0%)</p>
+        </div>
+
+        <!-- CARD QUICK ACCESS -->
+        <div class="card">
+            <h3 class="section-title">Akses Cepat</h3>
+            <div class="quick-access-grid">
+                <a href="doa-harian.html" class="quick-access-card card">
+                    <span class="material-icons">book</span>
+                    <p>Daftar Doa</p>
+                </a>
+                <a href="hafalan.html" class="quick-access-card card">
+                    <span class="material-icons">check_circle</span>
+                    <p>Hafalan Doa</p>
+                </a>
+                <a href="favorit.html" class="quick-access-card card">
+                    <span class="material-icons">favorite</span>
+                    <p>Doa Favorit</p>
+                </a>
+                <a href="tentang.html" class="quick-access-card card">
+                    <span class="material-icons">info</span>
+                    <p>Tentang</p>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HUBUNGKAN DENGAN auth.js -->
+    <script src="auth.js"></script>
+</body>
+</html>

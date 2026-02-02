@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Doa - Doa Harian</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+</head>
+<body>
+    <!-- APP BAR -->
+    <div class="app-bar">
+        <button class="btn-icon" onclick="window.location.href='doa-harian.html'">
+            <span class="material-icons">arrow_back</span>
+        </button>
+        <h1>Detail Doa</h1>
+        <button class="btn-icon" onclick="handleToggleDrawer()">
+            <span class="material-icons">menu</span>
+        </button>
+    </div>
+
+    <!-- NAVIGATION DRAWER -->
+    <div class="nav-drawer" id="nav-drawer">
+        <div class="drawer-header">
+            <h2>Halo, <span id="user-name">Pengguna</span>!</h2>
+        </div>
+        <div class="drawer-menu">
+            <a href="index.html" class="drawer-item">
+                <span class="material-icons">home</span>
+                <span>Beranda</span>
+            </a>
+            <a href="doa-harian.html" class="drawer-item">
+                <span class="material-icons">book</span>
+                <span>Daftar Doa</span>
+            </a>
+            <a href="hafalan.html" class="drawer-item">
+                <span class="material-icons">check_circle</span>
+                <span>Hafalan Doa</span>
+            </a>
+            <a href="favorit.html" class="drawer-item">
+                <span class="material-icons">favorite</span>
+                <span>Doa Favorit</span>
+            </a>
+            <a href="tentang.html" class="drawer-item">
+                <span class="material-icons">info</span>
+                <span>Tentang Aplikasi</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- CONTENT UTAMA -->
+    <div class="content">
+        <div class="card" id="doa-detail-card">
+            <h2>Doa Sebelum Makan</h2>
+            
+            <div class="doa-section">
+                <h3>Teks Arab</h3>
+                <p class="arab">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+            </div>
+
+            <div class="doa-section">
+                <h3>Teks Latin</h3>
+                <p>Bismillahirrahmanirrahim</p>
+            </div>
+
+            <div class="doa-section">
+                <h3>Arti</h3>
+                <p>Dengan nama Allah Yang Maha Pemurah, Maha Penyayang.</p>
+            </div>
+
+            <div class="fav-checkbox-wrapper">
+                <input type="checkbox" id="fav-check-1" onchange="this.checked ? handleAddFavorite(1) : handleRemoveFavorite(1)">
+                <label for="fav-check-1">Tambahkan ke Favorit</label>
+            </div>
+
+            <div class="fav-checkbox-wrapper">
+                <input type="checkbox" id="hafal-check-1" onchange="handleToggleHafalan(1)">
+                <label for="hafal-check-1">Tandai sebagai Dihafal</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- HUBUNGKAN DENGAN auth.js -->
+    <script src="auth.js"></script>
+    <script>
+        // Set status favorit saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', () => {
+            const doaId = 1;
+            const favCheckbox = document.getElementById(`fav-check-${doaId}`);
+            if (favCheckbox) {
+                favCheckbox.checked = FavoriteModule.isFavorite(doaId);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doa Favorit - Doa Harian</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+</head>
+<body>
+    <!-- APP BAR -->
+    <div class="app-bar">
+        <button class="btn-icon" onclick="handleToggleDrawer()">
+            <span class="material-icons">menu</span>
+        </button>
+        <h1>Doa Favorit</h1>
+        <button class="btn-icon" onclick="handleLogout()">
+            <span class="material-icons">logout</span>
+        </button>
+    </div>
+
+    <!-- NAVIGATION DRAWER -->
+    <div class="nav-drawer" id="nav-drawer">
+        <div class="drawer-header">
+            <h2>Halo, <span id="user-name">Pengguna</span>!</h2>
+        </div>
+        <div class="drawer-menu">
+            <a href="index.html" class="drawer-item">
+                <span class="material-icons">home</span>
+                <span>Beranda</span>
+            </a>
+            <a href="doa-harian.html" class="drawer-item">
+                <span class="material-icons">book</span>
+                <span>Daftar Doa</span>
+            </a>
+            <a href="hafalan.html" class="drawer-item">
+                <span class="material-icons">check_circle</span>
+                <span>Hafalan Doa</span>
+            </a>
+            <a href="favorit.html" class="drawer-item">
+                <span class="material-icons">favorite</span>
+                <span>Doa Favorit</span>
+            </a>
+            <a href="tentang.html" class="drawer-item">
+                <span class="material-icons">info</span>
+                <span>Tentang Aplikasi</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- CONTENT UTAMA -->
+    <div class="content">
+        <div class="card">
+            <h3 class="section-title">Daftar Doa Favorit Anda</h3>
+            <div id="favorite-list-container" class="card-grid">
+                <!-- Daftar favorit akan dimuat secara dinamis -->
+                <div id="empty-favorite" style="display: block; grid-column: 1 / -1; text-align: center; padding: 20px; color: #666;">
+                    Belum ada doa yang ditambahkan ke favorit.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HUBUNGKAN DENGAN auth.js -->
+    <script src="auth.js"></script>
+    <script>
+        // Fungsi memuat daftar favorit
+        function loadFavoriteList() {
+            const favorites = FavoriteModule.getAll();
+            const container = document.getElementById('favorite-list-container');
+            const emptyNote = document.getElementById('empty-favorite');
+
+            // Kosongkan container terlebih dahulu
+            container.innerHTML = '';
+
+            if (favorites.length === 0) {
+                container.appendChild(emptyNote);
+                emptyNote.style.display = 'block';
+                return;
+            }
+
+            emptyNote.style.display = 'none';
+
+            // Tambahkan item favorit ke container
+            favorites.forEach(doa => {
+                const item = document.createElement('div');
+                item.className = 'favorite-item-card card';
+                item.innerHTML = `
+                    <h3>${doa.id}. ${doa.title}</h3>
+                    <p class="favorite-preview">${doa.latin}</p>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn-remove-fav" onclick="handleRemoveFavorite(${doa.id})">
+                            Hapus dari Favorit
+                        </button>
+                        <button class="btn-auth" style="padding: 6px 12px; width: auto;" onclick="window.location.href='doa-detail.html?id=${doa.id}'">
+                            Lihat Detail
+                        </button>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        // Muat daftar saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', loadFavoriteList);
+    </script>
+</body>
+</html>

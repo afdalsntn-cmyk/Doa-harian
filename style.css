@@ -1,0 +1,589 @@
+/* ==============================================
+   RESET DEFAULT BROWSER STYLES
+   ============================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Roboto', sans-serif;
+}
+
+body {
+  background-color: #e3f2fd;
+  color: #333;
+  line-height: 1.6;
+}
+
+
+/* ==============================================
+   KOMPONEN UMUM
+   ============================================== */
+/* Card Utama */
+.card {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+/* Tombol Umum */
+.btn-auth {
+  width: 100%;
+  padding: 12px;
+  background-color: #0277bd;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease;
+}
+
+.btn-auth:hover {
+  background-color: #01579b;
+}
+
+/* Notifikasi Global */
+#dh-notification {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 20px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 500;
+  z-index: 9999;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition: opacity 0.3s ease;
+}
+
+#dh-notification.success { background-color: #2e7d32; }
+#dh-notification.error { background-color: #d32f2f; }
+#dh-notification.info { background-color: #0277bd; }
+
+
+/* ==============================================
+   HALAMAN LOGIN & REGISTRASI
+   ============================================== */
+.auth-container {
+  max-width: 400px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+
+.auth-card {
+  border-top: 5px solid #0277bd;
+  padding: 24px;
+}
+
+.login-logo, .register-logo {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 20px auto;
+  display: block;
+  border-radius: 50%;
+  background-color: #f0f8ff;
+  padding: 10px;
+  object-fit: contain;
+}
+
+.auth-card h2 {
+  color: #0277bd;
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 4px;
+  color: #666;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+  background-color: #fafafa;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #0277bd;
+  background-color: white;
+}
+
+.form-group input::placeholder {
+  color: #999;
+}
+
+.form-note {
+  font-size: 12px;
+  color: #666;
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.auth-link {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.auth-link a {
+  color: #0277bd;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.auth-link a:hover {
+  text-decoration: underline;
+}
+
+
+/* ==============================================
+   APP BAR (UNTUK SEMUA HALAMAN SELAIN LOGIN/REGISTRASI)
+   ============================================== */
+.app-bar {
+  background-color: #0277bd;
+  color: white;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.app-bar h1 {
+  font-size: 18px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.btn-icon {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.btn-icon:hover {
+  opacity: 0.8;
+}
+
+
+/* ==============================================
+   NAVIGATION DRAWER
+   ============================================== */
+.nav-drawer {
+  position: fixed;
+  top: 0;
+  left: -280px;
+  width: 280px;
+  height: 100vh;
+  background-color: white;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
+  transition: left 0.3s ease;
+  z-index: 200;
+}
+
+.nav-drawer.open {
+  left: 0;
+}
+
+.drawer-header {
+  background-color: #0277bd;
+  color: white;
+  padding: 16px;
+}
+
+.drawer-header h2 {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.drawer-menu {
+  padding-top: 10px;
+}
+
+.drawer-item {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  text-decoration: none;
+  color: #333;
+  border-bottom: 1px solid #eee;
+  transition: background-color 0.3s ease;
+}
+
+.drawer-item .material-icons {
+  margin-right: 12px;
+  color: #0277bd;
+  font-size: 20px;
+}
+
+.drawer-item:hover {
+  background-color: #f0f0f0;
+}
+
+
+/* ==============================================
+   CONTENT CONTAINER
+   ============================================== */
+.content {
+  padding: 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: #e3f2fd;
+  min-height: calc(100vh - 60px);
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #0277bd;
+  margin-bottom: 12px;
+}
+
+
+/* ==============================================
+   HALAMAN BERANDA
+   ============================================== */
+.welcome-card {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.welcome-card h2 {
+  color: #0277bd;
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+.welcome-card p {
+  color: #666;
+}
+
+.progress-card h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.progress-bar-container {
+  width: 100%;
+  height: 20px;
+  background-color: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.progress-bar {
+  height: 100%;
+  background-color: #2e7d32;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 14px;
+  color: #666;
+}
+
+.quick-access-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.quick-access-card {
+  text-align: center;
+  text-decoration: none;
+  color: #333;
+  padding: 24px 10px;
+  transition: box-shadow 0.3s ease;
+}
+
+.quick-access-card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.quick-access-card .material-icons {
+  font-size: 36px;
+  color: #0277bd;
+  margin-bottom: 8px;
+}
+
+.quick-access-card p {
+  font-weight: 500;
+}
+
+
+/* ==============================================
+   HALAMAN DAFTAR DOA
+   ============================================== */
+.doa-item-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.doa-item-card:hover {
+  background-color: #f9f9f9;
+}
+
+.doa-item-card h3 {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.arrow-icon {
+  font-size: 18px;
+  color: #999;
+}
+
+
+/* ==============================================
+   HALAMAN DETAIL DOA
+   ============================================== */
+#doa-detail-card h2 {
+  color: #0277bd;
+  margin-bottom: 16px;
+  text-align: center;
+  font-size: 20px;
+}
+
+.doa-section {
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.doa-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.doa-section h3 {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.doa-section p {
+  padding: 4px 0;
+  font-size: 16px;
+}
+
+.doa-section .arab {
+  font-size: 18px;
+  text-align: right;
+  font-weight: 500;
+}
+
+.fav-checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+}
+
+.fav-checkbox-wrapper input {
+  margin-right: 8px;
+  transform: scale(1.2);
+}
+
+.fav-checkbox-wrapper label {
+  font-size: 16px;
+  color: #333;
+  cursor: pointer;
+}
+
+
+/* ==============================================
+   HALAMAN HAFALAN
+   ============================================== */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.hafalan-item-card {
+  padding: 12px 16px;
+  transition: box-shadow 0.3s ease;
+}
+
+.hafalan-item-card:hover {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.hafalan-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.hafalan-row input {
+  margin-right: 8px;
+  transform: scale(1.1);
+  cursor: pointer;
+}
+
+.hafalan-row h4 {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.hafalan-note {
+  font-size: 14px;
+  color: #666;
+  margin-left: 26px;
+}
+
+
+/* ==============================================
+   HALAMAN FAVORIT
+   ============================================== */
+.favorite-item-card {
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.favorite-item-card:hover {
+  background-color: #f9f9f9;
+}
+
+.favorite-item-card h3 {
+  font-size: 16px;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.favorite-preview {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.btn-remove-fav {
+  background-color: #d32f2f;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.btn-remove-fav:hover {
+  background-color: #b71c1c;
+}
+
+
+/* ==============================================
+   HALAMAN TENTANG
+   ============================================== */
+.about-card {
+  text-align: center;
+}
+
+.about-logo {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  margin-bottom: 12px;
+}
+
+.about-card h2 {
+  color: #0277bd;
+  margin-bottom: 4px;
+  font-size: 22px;
+}
+
+.version {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.about-section {
+  text-align: left;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.about-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.about-section h3 {
+  color: #0277bd;
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.about-section ul {
+  list-style-type: disc;
+  margin-left: 20px;
+}
+
+.about-section a {
+  color: #0277bd;
+  text-decoration: none;
+}
+
+.about-section a:hover {
+  text-decoration: underline;
+}
+
+
+/* ==============================================
+   RESPONSIF UNTUK LAYAR LEBIH BESAR
+   ============================================== */
+@media (min-width: 600px) {
+  .quick-access-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .app-bar h1 {
+    font-size: 20px;
+  }
+  .auth-container {
+    margin: 40px auto;
+  }
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Doa - Doa Harian</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+</head>
+<body>
+    <!-- APP BAR -->
+    <div class="app-bar">
+        <button class="btn-icon" onclick="handleToggleDrawer()">
+            <span class="material-icons">menu</span>
+        </button>
+        <h1>Daftar Doa</h1>
+        <button class="btn-icon" onclick="handleLogout()">
+            <span class="material-icons">logout</span>
+        </button>
+    </div>
+
+    <!-- NAVIGATION DRAWER -->
+    <div class="nav-drawer" id="nav-drawer">
+        <div class="drawer-header">
+            <h2>Halo, <span id="user-name">Pengguna</span>!</h2>
+        </div>
+        <div class="drawer-menu">
+            <a href="index.html" class="drawer-item">
+                <span class="material-icons">home</span>
+                <span>Beranda</span>
+            </a>
+            <a href="doa-harian.html" class="drawer-item">
+                <span class="material-icons">book</span>
+                <span>Daftar Doa</span>
+            </a>
+            <a href="hafalan.html" class="drawer-item">
+                <span class="material-icons">check_circle</span>
+                <span>Hafalan Doa</span>
+            </a>
+            <a href="favorit.html" class="drawer-item">
+                <span class="material-icons">favorite</span>
+                <span>Doa Favorit</span>
+            </a>
+            <a href="tentang.html" class="drawer-item">
+                <span class="material-icons">info</span>
+                <span>Tentang Aplikasi</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- CONTENT UTAMA -->
+    <div class="content">
+        <div class="card">
+            <h3 class="section-title">Daftar Doa Harian (50 Doa)</h3>
+            
+            <div class="doa-item-card card" onclick="window.location.href='doa-detail.html?id=1'">
+                <h3>1. Doa Sebelum Makan</h3>
+                <span class="material-icons arrow-icon">chevron_right</span>
+            </div>
+
+            <div class="doa-item-card card" onclick="window.location.href='doa-detail.html?id=2'">
+                <h3>2. Doa Setelah Makan</h3>
+                <span class="material-icons arrow-icon">chevron_right</span>
+            </div>
+
+            <div class="doa-item-card card" onclick="window.location.href='doa-detail.html?id=3'">
+                <h3>3. Doa Sebelum Tidur</h3>
+                <span class="material-icons arrow-icon">chevron_right</span>
+            </div>
+
+            <div class="doa-item-card card" onclick="window.location.href='doa-detail.html?id=4'">
+                <h3>4. Doa Setelah Bangun Tidur</h3>
+                <span class="material-icons arrow-icon">chevron_right</span>
+            </div>
+
+            <div class="doa-item-card card" onclick="window.location.href='doa-detail.html?id=5'">
+                <h3>5. Doa Sebelum Mandi</h3>
+                <span class="material-icons arrow-icon">chevron_right</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- HUBUNGKAN DENGAN auth.js -->
+    <script src="auth.js"></script>
+</body>
+</html>
+
